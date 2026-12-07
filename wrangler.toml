@@ -1,0 +1,6 @@
+name = "study-space-discord-relay"
+main = "worker/discord-webhook.js"
+compatibility_date = "2026-12-07"
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173"
