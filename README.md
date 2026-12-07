@@ -15,7 +15,7 @@ Build the static site with `npm run build`. The output in `dist/` can be hosted 
 
 The workflow at `.github/workflows/deploy-pages.yml` builds the app and deploys `dist/` whenever `main` or `master` is pushed. Create a GitHub repository, push this project to one of those branches, then open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**. GitHub will show the published address under Pages after the first successful workflow run.
 
-For Discord in production, add a repository Actions variable named `VITE_DISCORD_PROXY_URL` with the deployed Cloudflare Worker URL. The build workflow passes that URL to Vite. Add the GitHub Pages site origin (for example, `https://username.github.io`) to `ALLOWED_ORIGINS` in `wrangler.toml`, then redeploy the Worker. Keep `DISCORD_WEBHOOK_URL` only in `.env.local` for local testing or as a Cloudflare Worker secret for production.
+For Discord in production, add a repository Actions variable named `VITE_DISCORD_PROXY_URL` with the deployed Cloudflare Worker URL. The build workflow passes that URL to Vite. This site's GitHub Pages origin is `https://massinr.github.io`; it is included in `ALLOWED_ORIGINS` in `wrangler.toml`. Redeploy the Worker after changing its configuration. Keep `DISCORD_WEBHOOK_URL` only in `.env.local` for local testing or as a Cloudflare Worker secret for production.
 
 ## Add chapter materials
 
@@ -27,7 +27,7 @@ Put local PDF files in `public/materials/`. Vite copies those files into the sta
 
 The dashboard's “See today's plan” button shows today's and tomorrow's courses; “Send progress report” sends completed chapters, remaining chapter ranges, and resource completion counts to the same Discord webhook. For local testing, copy `.env.example` to `.env.local` and set `DISCORD_WEBHOOK_URL`; the Vite development server reads it server-side and the value is not bundled into browser JavaScript.
 
-For the public GitHub Pages site, deploy `worker/discord-webhook.js` as a Cloudflare Worker. Set a fresh webhook URL as the Worker secret `DISCORD_WEBHOOK_URL`, set `ALLOWED_ORIGINS` to the local development origin and the exact GitHub Pages origin, then add `VITE_DISCORD_PROXY_URL` to the GitHub Pages build environment using the Worker URL.
+For the public GitHub Pages site, deploy `worker/discord-webhook.js` as a Cloudflare Worker. Set a fresh webhook URL as the Worker secret `DISCORD_WEBHOOK_URL`, deploy the `ALLOWED_ORIGINS` value in `wrangler.toml`, then add `VITE_DISCORD_PROXY_URL` in the repository's **Settings → Secrets and variables → Actions → Variables** using the Worker URL. Push a new commit or rerun the Pages workflow after adding/changing the variable so Vite embeds the correct relay endpoint.
 
 Never put the Discord webhook URL in a `VITE_` variable or frontend source: Vite embeds those values into public JavaScript. The link shared in the chat contains its webhook token; regenerate it in Discord before adding the replacement as a Worker secret.
 
